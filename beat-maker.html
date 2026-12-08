@@ -30,7 +30,7 @@ h1{font-size:28px;line-height:32px;margin-bottom:8px}
 <div class="len" id="len"></div>
 <div class="bar">
  <button class="primary" id="play" onclick="toggle()">Çal</button>
- <button onclick="preset(0)">We Will Rock You</button><button onclick="preset(1)">Rock You + Gitar</button><button onclick="preset(2)">Sürpriz</button><button class="quiet" onclick="clr()">Temizle</button>
+ <button class="quiet" onclick="clr()">Temizle</button>
  <div class="tempo">Tempo <input id="bpm" type="range" min="60" max="200" value="110"> <span class="mono" id="bv">110</span> BPM</div>
 </div>
 </div>
@@ -85,22 +85,5 @@ function toggle(){const b=document.getElementById('play');if(timer){clearInterva
 document.getElementById('bpm').oninput=e=>{document.getElementById('bv').textContent=e.target.value;if(timer){clearInterval(timer);start()}};
 function clr(){grid=N.map(()=>[]);rows.scrollLeft=0;fit()}
 
-// Hazır ritimler: her satır, açık karelerin numaralarıdır (0'dan başlar)
-const R=(n,on)=>{const a=Array(n).fill(0);on.forEach(i=>a[i]=1);return a};
-const all=n=>R(n,[...Array(n).keys()]);
-// satır sırası: Kick, Trampet, Hi-hat, Alkış, Sol, Fa, Mi, Re, Do, La
-const E=n=>R(n,[]);
-const PRESETS=[
- // We Will Rock You: ba-dum, ba-dum, TAK (iki ayak vuruşu + alkış)
- {bpm:82,rows:[R(8,[0,2]),E(8),E(8),R(8,[4]), E(8),E(8),E(8),E(8),E(8),E(8)]},
- // We Will Rock You, ikinci ölçüde basit bir gitar teması ile
- {bpm:82,rows:[R(16,[0,2,8,10]),E(16),E(16),R(16,[4,12]), E(16),E(16),R(16,[8,10]),R(16,[12]),R(16,[14]),E(16)]},
- // Sürpriz: funk tarzı kendi ritmim, davul + pentatonik gitar
- {bpm:118,rows:[R(16,[0,3,8,11]),R(16,[4,12]),R(16,[0,2,4,6,8,10,12,14]),R(16,[7,15]),
-   R(16,[12]),E(16),R(16,[6,14]),R(16,[10]),R(16,[3,11]),R(16,[0,8])]}];
-function preset(i){
-  const p=PRESETS[i];grid=p.rows.map(r=>r.slice());cols=0;rows.scrollLeft=0;fit();
-  const b=document.getElementById('bpm');b.value=p.bpm;document.getElementById('bv').textContent=p.bpm;
-  if(timer){clearInterval(timer);start()}}
-preset(0);
+fit();
 </script></body></html>
