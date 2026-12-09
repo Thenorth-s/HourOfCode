@@ -25,7 +25,7 @@ h1{font-size:28px;line-height:32px;margin-bottom:8px}
 <nav class="topbar"><a href="index.html">← Projeler</a><span class="sep"></span><span class="name">Ritim Yapıcı</span></nav>
 <div class="stage">
 <h1>Ritim Yapıcı</h1>
-<p class="lead">Karelere tıklayarak aç. Izgara sağa doğru sonsuza uzar: sağa kaydır ve devam et. Döngü, son dolu kareye kadar tekrar eder. Gitar satırları nota çalar: Sol, Fa, Mi, Re, Do, La.</p>
+<p class="lead">Karelere tıklayarak aç. Izgara 12 kareden oluşur ve sırayla tekrar eder. Gitar satırları nota çalar: Sol, Fa, Mi, Re, Do, La.</p>
 <div id="rows"></div>
 <div class="len" id="len"></div>
 <div class="bar">
@@ -41,12 +41,9 @@ const guitarBuf={};
 let grid=N.map(()=>[]),cols=0,playLen=8,step=-1,timer=null,ac;
 const rows=document.getElementById('rows');
 
-// Izgara her zaman son dolu kareden bir sayfa (8 kare) daha uzundur: sonsuz uzar.
+// Sabit ızgara: 3 grup x 4 kare = 12 kare, uzamaz.
 function fit(){
- let last=-1;grid.forEach(r=>r.forEach((v,i)=>{if(v&&i>last)last=i}));
- playLen=Math.max(8,Math.ceil((last+1)/8)*8);
- const need=playLen+8;
- if(need!==cols){cols=need;build()}
+ if(cols!==12){cols=12;playLen=12;build()}
  grid.forEach(r=>{while(r.length<cols)r.push(0);r.length=cols});
  document.getElementById('len').textContent='Döngü uzunluğu: '+playLen+' kare';
  draw()}
