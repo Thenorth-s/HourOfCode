@@ -44,7 +44,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:none}
    <button class="quiet" id="re" hidden>Yeniden başla</button>
   </div>
  </div>
- <div class="hint">Esc: duraklat · oyun sırasında fare oyun alanına kilitlenir</div>
+ <div class="hint">Esc: duraklat · devam etmek için "Devam et"e tıkla veya Enter'a bas</div>
 </div>
 <script>
 const W=480,H=600;           // oyun alanı (mantıksal piksel)
@@ -67,7 +67,10 @@ const dots=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,r:Ma
 // ---- fare kilidi (Pointer Lock) ----
 const canLock=matchMedia('(pointer:fine)').matches&&'requestPointerLock' in cv;
 let pausedAt=0;
-function lock(){if(!canLock)return;try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+// strict=true: kilit alınamazsa oyunu duraklı bırak (imleç alan dışında kalmasın)
+function lock(strict){if(!canLock)return;
+  const fail=()=>{if(strict&&state==='play'&&document.pointerLockElement!==cv)pause()};
+  try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(fail)}catch(e){fail()}}
 function unlock(){if(document.pointerLockElement)document.exitPointerLock()}
 function showOverlay(title,text,goText,showRe){
   $('ovT').textContent=title;$('ovP').textContent=text;$('go').textContent=goText;$('re').hidden=!showRe;$('ov').hidden=false}
@@ -80,7 +83,7 @@ function pause(){
   showOverlay('Duraklatıldı','Süre ve skorun korunuyor.','Devam et',true)}
 function resume(){
   if(state!=='paused')return;
-  state='play';$('ov').hidden=true;last=performance.now();lock()}
+  state='play';$('ov').hidden=true;last=performance.now();lock(true)}
 function finish(reason){
   state='over';unlock();
   const record=score>best;if(record){best=score;localStorage.setItem('yildiz-best',best)}
@@ -90,6 +93,7 @@ $('go').onclick=()=>state==='paused'?resume():begin();
 $('re').onclick=begin;
 
 // Tarayıcı Esc ile fare kilidini kendisi bırakır: kilit kalkınca oyunu duraklat
+document.addEventListener('pointerlockerror',()=>{if(state==='play')pause()});
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==cv&&state==='play')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
@@ -97,7 +101,7 @@ addEventListener('keydown',e=>{
   if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
   if(e.key==='Escape'){
     if(state==='play')pause();
-    else if(state==='paused'&&performance.now()-pausedAt>300)resume();
+    // Esc tarayıcı için kullanıcı hareketi sayılmaz, fare kilidi geri alınamaz: devam etmek için tıkla veya Enter'a bas
     return}
   if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.l=1;
   if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.r=1;
