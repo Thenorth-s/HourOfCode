@@ -77,4 +77,8 @@ async function run(){const m=L[lvl];let start;
  if(m[pos[0]][pos[1]]=='G')msg('Başardın');else msg('Henüz ulaşamadın. Kodunu değiştir');}
 function next(){lvl=(lvl+1)%L.length;load()}function prev(){lvl=(lvl+L.length-1)%L.length;load()}
 load();
-</script></body></html>
+</script><script>
+// F5 (veya Ctrl+R) sayfayı yenilemek yerine ana sayfaya götürür
+addEventListener('keydown',e=>{if(e.key==='F5'||((e.ctrlKey||e.metaKey)&&(e.key==='r'||e.key==='R'))){e.preventDefault();location.href='index.html'}},true);
+</script>
+</body></html>

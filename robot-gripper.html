@@ -135,4 +135,8 @@ renderer.setAnimationLoop(()=>{
 });
 setGrip(0);
 </script>
+<script>
+// F5 (veya Ctrl+R) sayfayı yenilemek yerine ana sayfaya götürür
+addEventListener('keydown',e=>{if(e.key==='F5'||((e.ctrlKey||e.metaKey)&&(e.key==='r'||e.key==='R'))){e.preventDefault();location.href='index.html'}},true);
+</script>
 </body></html>
